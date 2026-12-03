@@ -4,9 +4,18 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Job 1
   hello-job:
     runs-on: ubuntu-latest
 
     steps:
       - name: Hello world
         run: echo "Hello world"
+
+  # Job 2
+  echo-braveheart:
+    runs-on: windows-latest
+
+    steps:
+      - name: Show OS
+        run: echo "Second job running on Windows"
