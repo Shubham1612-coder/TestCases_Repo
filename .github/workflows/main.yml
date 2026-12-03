@@ -6,15 +6,22 @@ on:
 jobs:
   # Job 1
   hello-job:
-    runs-on: ubuntu-latest # Github - hosted runner
+    runs-on: ubuntu-latest # GitHub-hosted runner
 
     steps:
       - name: Hello world
         run: echo "Hello world"
 
+      - name: Setup Java JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
   # Job 2
   echo-braveheart:
-    runs-on: windows-latest # Github - hosted runner
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest # GitHub-hosted runner
 
     steps:
       - name: Show OS
